@@ -63,9 +63,13 @@ main: kit: entity: engagement: {
         {
           method: "POST"
           orig: "/api/boost"
-          parts: [
-            "api"
-            "boost"
+          segments: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "boost"
+            }
           ]
           transform: {
             req: "`reqdata`"
