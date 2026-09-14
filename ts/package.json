@@ -1,5 +1,5 @@
 {
-  "name": "@voxgig-sdk/zefoy-tiktok-bot",
+  "name": "@voxgig-sdk/zefoy-tiktok-bot-sdk",
   "version": "0.0.1",
   "description": "Unofficial generated TypeScript SDK for the Zefoy TikTok Bot public API. Not affiliated with or endorsed by the upstream API provider.",
   "keywords": [

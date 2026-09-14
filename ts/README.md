@@ -28,7 +28,7 @@ loading a specific record.
 ### 1. Create a client
 
 ```ts
-import { ZefoyTiktokBotSDK } from '@voxgig-sdk/zefoy-tiktok-bot'
+import { ZefoyTiktokBotSDK } from '@voxgig-sdk/zefoy-tiktok-bot-sdk'
 
 const client = new ZefoyTiktokBotSDK({
   apikey: process.env.ZEFOY_TIKTOK_BOT_APIKEY,
@@ -418,7 +418,7 @@ zefoy-tiktok-bot/
 Import the SDK from the package root:
 
 ```ts
-import { ZefoyTiktokBotSDK } from '@voxgig-sdk/zefoy-tiktok-bot'
+import { ZefoyTiktokBotSDK } from '@voxgig-sdk/zefoy-tiktok-bot-sdk'
 ```
 
 ### Entity state

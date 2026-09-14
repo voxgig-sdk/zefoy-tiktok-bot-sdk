@@ -107,7 +107,7 @@ local result, err = client:Engagement():create({ url = "example" })
 
 | Language | Package | Install |
 | --- | --- | --- |
-| TypeScript | `@voxgig-sdk/zefoy-tiktok-bot` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/releases) |
+| TypeScript | `@voxgig-sdk/zefoy-tiktok-bot-sdk` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/releases) |
 | Python | `voxgig-sdk-zefoy-tiktok-bot` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/releases) |
 | PHP | `voxgig-sdk/zefoy-tiktok-bot` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/releases) |
 | Golang | `github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/go` | `go get github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/go@latest` |
@@ -121,7 +121,7 @@ local result, err = client:Engagement():create({ url = "example" })
 ### TypeScript
 
 ```ts
-import { ZefoyTiktokBotSDK } from '@voxgig-sdk/zefoy-tiktok-bot'
+import { ZefoyTiktokBotSDK } from '@voxgig-sdk/zefoy-tiktok-bot-sdk'
 
 const client = new ZefoyTiktokBotSDK({
   apikey: process.env.ZEFOY_TIKTOK_BOT_APIKEY,
