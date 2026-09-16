@@ -2,8 +2,8 @@
   "existing": {
     "engagement": {
       "ENGAGEMENT00": {
-        "amount": "s46",
-        "estimatedTime": "s47",
+        "amount": 70,
+        "estimatedTime": 71,
         "message": "s48",
         "status": "s49",
         "success": true,
@@ -12,8 +12,8 @@
         "id": "ENGAGEMENT00"
       },
       "ENGAGEMENT01": {
-        "amount": "s8c",
-        "estimatedTime": "s8d",
+        "amount": 140,
+        "estimatedTime": 141,
         "message": "s8e",
         "status": "s8f",
         "success": true,
@@ -22,8 +22,8 @@
         "id": "ENGAGEMENT01"
       },
       "ENGAGEMENT02": {
-        "amount": "sd2",
-        "estimatedTime": "sd3",
+        "amount": 210,
+        "estimatedTime": 211,
         "message": "sd4",
         "status": "sd5",
         "success": true,
@@ -36,13 +36,255 @@
   "new": {
     "engagement": {
       "engagement_ref01": {
-        "amount": "s118",
-        "estimatedTime": "s119",
+        "amount": 280,
+        "estimatedTime": 281,
         "message": "s11a",
         "status": "s11b",
         "success": true,
         "type": "s11d",
         "url": "s11e"
+      }
+    }
+  },
+  "requests": {
+    "POST /api/boost": {
+      "provenance": "operation-contract",
+      "contract": {
+        "operationId": "boostEngagement",
+        "parameters": [],
+        "protocol": "http",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "amount": {
+                    "description": "The amount of engagement to acquire (if applicable)",
+                    "example": 100,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "type": {
+                    "description": "The type of engagement to boost",
+                    "enum": [
+                      "likes",
+                      "followers",
+                      "shares",
+                      "views"
+                    ],
+                    "example": "likes",
+                    "type": "string"
+                  },
+                  "url": {
+                    "description": "The TikTok video or profile URL to boost",
+                    "example": "https://www.tiktok.com/@username/video/1234567890123456789",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url",
+                  "type"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "estimatedTime": {
+                      "description": "Estimated time to complete in seconds",
+                      "example": 300,
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Response message",
+                      "example": "Engagement boost initiated successfully",
+                      "type": "string"
+                    },
+                    "status": {
+                      "description": "Current status of the boost request",
+                      "example": "processing",
+                      "type": "string"
+                    },
+                    "success": {
+                      "description": "Indicates if the request was successful",
+                      "example": true,
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "description": "The type of engagement boosted",
+                      "example": "likes",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Engagement boost request successfully processed"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "example": "INVALID_SESSION",
+                      "type": "string"
+                    },
+                    "error": {
+                      "description": "Error message",
+                      "example": "Invalid session ID or Cloudflare protection active",
+                      "type": "string"
+                    },
+                    "success": {
+                      "description": "Indicates if the request was successful",
+                      "example": false,
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Bad request - Invalid parameters"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "example": "INVALID_SESSION",
+                      "type": "string"
+                    },
+                    "error": {
+                      "description": "Error message",
+                      "example": "Invalid session ID or Cloudflare protection active",
+                      "type": "string"
+                    },
+                    "success": {
+                      "description": "Indicates if the request was successful",
+                      "example": false,
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Unauthorized - Invalid or missing session ID"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "example": "INVALID_SESSION",
+                      "type": "string"
+                    },
+                    "error": {
+                      "description": "Error message",
+                      "example": "Invalid session ID or Cloudflare protection active",
+                      "type": "string"
+                    },
+                    "success": {
+                      "description": "Indicates if the request was successful",
+                      "example": false,
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Forbidden - Cloudflare protection or rate limit exceeded"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "example": "INVALID_SESSION",
+                      "type": "string"
+                    },
+                    "error": {
+                      "description": "Error message",
+                      "example": "Invalid session ID or Cloudflare protection active",
+                      "type": "string"
+                    },
+                    "success": {
+                      "description": "Indicates if the request was successful",
+                      "example": false,
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Too many requests - Rate limit exceeded"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code",
+                      "example": "INVALID_SESSION",
+                      "type": "string"
+                    },
+                    "error": {
+                      "description": "Error message",
+                      "example": "Invalid session ID or Cloudflare protection active",
+                      "type": "string"
+                    },
+                    "success": {
+                      "description": "Indicates if the request was successful",
+                      "example": false,
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "sessionAuth": []
+          }
+        ],
+        "securitySchemes": {
+          "cloudflareAuth": {
+            "description": "Cloudflare clearance cookie required for bypassing Cloudflare protection",
+            "in": "cookie",
+            "name": "cf_clearance",
+            "type": "apiKey"
+          },
+          "sessionAuth": {
+            "description": "Session ID obtained from zefoy.com cookies. You need to manually obtain this from the browser's cookie tab when visiting zefoy.com",
+            "in": "cookie",
+            "name": "PHPSESSID",
+            "type": "apiKey"
+          }
+        },
+        "securitySource": "operation"
       }
     }
   }

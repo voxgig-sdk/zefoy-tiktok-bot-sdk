@@ -1,12 +1,18 @@
 # ZefoyTiktokBot SDK feature factory
 
 from zefoytiktokbot_sdk.feature.base_feature import ZefoyTiktokBotBaseFeature
+from zefoytiktokbot_sdk.feature.ratelimit_feature import ZefoyTiktokBotRatelimitFeature
+from zefoytiktokbot_sdk.feature.retry_feature import ZefoyTiktokBotRetryFeature
 from zefoytiktokbot_sdk.feature.test_feature import ZefoyTiktokBotTestFeature
+from zefoytiktokbot_sdk.feature.timeout_feature import ZefoyTiktokBotTimeoutFeature
 
 
 _FEATURES = {
     "base": lambda: ZefoyTiktokBotBaseFeature(),
+    "ratelimit": lambda: ZefoyTiktokBotRatelimitFeature(),
+    "retry": lambda: ZefoyTiktokBotRetryFeature(),
     "test": lambda: ZefoyTiktokBotTestFeature(),
+    "timeout": lambda: ZefoyTiktokBotTimeoutFeature(),
 }
 
 

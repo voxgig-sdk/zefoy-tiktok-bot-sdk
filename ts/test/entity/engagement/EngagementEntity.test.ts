@@ -5,6 +5,8 @@ import * as Fs from 'node:fs'
 
 import { test, describe, afterEach } from 'node:test'
 import assert from 'node:assert'
+import { createLiveTransport } from '../../live-runner'
+import { runLiveEntity } from '../../live-entity'
 
 
 import { ZefoyTiktokBotSDK, BaseFeature, stdutil } from '../../..'
@@ -47,16 +49,13 @@ describe('EngagementEntity', async () => {
 
     const live = 'TRUE' === process.env.ZEFOY_TIKTOK_BOT_TEST_LIVE
     for (const op of ['create']) {
-      if (maybeSkipControl(t, 'entityOp', 'engagement.' + op, live)) return
+      if (!live && maybeSkipControl(t, 'entityOp', 'engagement.' + op, live)) return
     }
 
+    
     const setup = basicSetup()
-    // The basic flow consumes synthetic IDs and field values from the
-    // fixture (entity TestData.json). Those don't exist on the live API.
-    // Skip live runs unless the user provided a real ENTID env override.
-    if (setup.syntheticOnly) {
-      t.skip('live entity test uses synthetic IDs from fixture — set ZEFOY_TIKTOK_BOT_TEST_ENGAGEMENT_ENTID JSON to run live')
-      return
+    if (setup.live) {
+      return runLiveEntity(setup, {"active":true,"alias":{"field":{}},"fields":[{"active":true,"name":"amount","req":false,"short":"The amount of engagement to acquire (if applicable)","type":"`$INTEGER`","index$":0},{"active":true,"name":"estimatedTime","req":false,"short":"Estimated time to complete in seconds","type":"`$INTEGER`","index$":1},{"active":true,"name":"message","req":false,"short":"Response message","type":"`$STRING`","index$":2},{"active":true,"name":"status","req":false,"short":"Current status of the boost request","type":"`$STRING`","index$":3},{"active":true,"name":"success","req":false,"short":"Indicates if the request was successful","type":"`$BOOLEAN`","index$":4},{"active":true,"name":"type","op":{"create":{"req":true,"type":"`$STRING`"}},"req":false,"short":"The type of engagement boosted","type":"`$STRING`","index$":5},{"active":true,"name":"url","req":true,"short":"The TikTok video or profile URL to boost","type":"`$STRING`","index$":6}],"name":"engagement","op":{"create":{"input":"data","name":"create","points":[{"active":true,"args":{},"contract":{"id":"POST /api/boost","json":"{\"operationId\":\"boostEngagement\",\"parameters\":[],\"protocol\":\"http\",\"requestBody\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"amount\":{\"description\":\"The amount of engagement to acquire (if applicable)\",\"example\":100,\"minimum\":1,\"type\":\"integer\"},\"type\":{\"description\":\"The type of engagement to boost\",\"enum\":[\"likes\",\"followers\",\"shares\",\"views\"],\"example\":\"likes\",\"type\":\"string\"},\"url\":{\"description\":\"The TikTok video or profile URL to boost\",\"example\":\"https://www.tiktok.com/@username/video/1234567890123456789\",\"type\":\"string\"}},\"required\":[\"url\",\"type\"],\"type\":\"object\"}}},\"required\":true},\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"estimatedTime\":{\"description\":\"Estimated time to complete in seconds\",\"example\":300,\"type\":\"integer\"},\"message\":{\"description\":\"Response message\",\"example\":\"Engagement boost initiated successfully\",\"type\":\"string\"},\"status\":{\"description\":\"Current status of the boost request\",\"example\":\"processing\",\"type\":\"string\"},\"success\":{\"description\":\"Indicates if the request was successful\",\"example\":true,\"type\":\"boolean\"},\"type\":{\"description\":\"The type of engagement boosted\",\"example\":\"likes\",\"type\":\"string\"}},\"type\":\"object\"}}},\"description\":\"Engagement boost request successfully processed\"},\"400\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"code\":{\"description\":\"Error code\",\"example\":\"INVALID_SESSION\",\"type\":\"string\"},\"error\":{\"description\":\"Error message\",\"example\":\"Invalid session ID or Cloudflare protection active\",\"type\":\"string\"},\"success\":{\"description\":\"Indicates if the request was successful\",\"example\":false,\"type\":\"boolean\"}},\"type\":\"object\"}}},\"description\":\"Bad request - Invalid parameters\"},\"401\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"code\":{\"description\":\"Error code\",\"example\":\"INVALID_SESSION\",\"type\":\"string\"},\"error\":{\"description\":\"Error message\",\"example\":\"Invalid session ID or Cloudflare protection active\",\"type\":\"string\"},\"success\":{\"description\":\"Indicates if the request was successful\",\"example\":false,\"type\":\"boolean\"}},\"type\":\"object\"}}},\"description\":\"Unauthorized - Invalid or missing session ID\"},\"403\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"code\":{\"description\":\"Error code\",\"example\":\"INVALID_SESSION\",\"type\":\"string\"},\"error\":{\"description\":\"Error message\",\"example\":\"Invalid session ID or Cloudflare protection active\",\"type\":\"string\"},\"success\":{\"description\":\"Indicates if the request was successful\",\"example\":false,\"type\":\"boolean\"}},\"type\":\"object\"}}},\"description\":\"Forbidden - Cloudflare protection or rate limit exceeded\"},\"429\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"code\":{\"description\":\"Error code\",\"example\":\"INVALID_SESSION\",\"type\":\"string\"},\"error\":{\"description\":\"Error message\",\"example\":\"Invalid session ID or Cloudflare protection active\",\"type\":\"string\"},\"success\":{\"description\":\"Indicates if the request was successful\",\"example\":false,\"type\":\"boolean\"}},\"type\":\"object\"}}},\"description\":\"Too many requests - Rate limit exceeded\"},\"500\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"code\":{\"description\":\"Error code\",\"example\":\"INVALID_SESSION\",\"type\":\"string\"},\"error\":{\"description\":\"Error message\",\"example\":\"Invalid session ID or Cloudflare protection active\",\"type\":\"string\"},\"success\":{\"description\":\"Indicates if the request was successful\",\"example\":false,\"type\":\"boolean\"}},\"type\":\"object\"}}},\"description\":\"Internal server error\"}},\"security\":[{\"sessionAuth\":[]}],\"securitySchemes\":{\"cloudflareAuth\":{\"description\":\"Cloudflare clearance cookie required for bypassing Cloudflare protection\",\"in\":\"cookie\",\"name\":\"cf_clearance\",\"type\":\"apiKey\"},\"sessionAuth\":{\"description\":\"Session ID obtained from zefoy.com cookies. You need to manually obtain this from the browser's cookie tab when visiting zefoy.com\",\"in\":\"cookie\",\"name\":\"PHPSESSID\",\"type\":\"apiKey\"}},\"securitySource\":\"operation\"}","source":"openapi3","version":1},"kind":"http","method":"POST","orig":"/api/boost","segments":[{"lit":"api"},{"lit":"boost"}],"select":{},"transform":{"req":"`reqdata`","res":"`body`"},"index$":0}],"key$":"create"}},"relations":{"ancestors":[]},"key$":"engagement","name__orig":"engagement","Name":"Engagement","name_":"engagement","name-":"engagement","NAME":"ENGAGEMENT","index$":0}, {"active":true,"entity":"engagement","key$":"BasicEngagementFlow","kind":"basic","name":"BasicEngagementFlow","param":{},"step":[{"active":true,"data":{},"input":{"ref":"engagement_ref01"},"match":{},"op":"create","spec":[],"valid":[],"index$":0}]}, 'Engagement')
     }
     const client = setup.client
     const struct = setup.struct
@@ -109,13 +108,6 @@ function basicSetup(extra?: any) {
       }]
     })
 
-  // Detect whether the user provided a real ENTID JSON via env var. The
-  // basic flow consumes synthetic IDs from the fixture file; without an
-  // override those synthetic IDs reach the live API and 4xx. Surface this
-  // to the test so it can skip rather than fail.
-  const idmapEnvVal = process.env['ZEFOY_TIKTOK_BOT_TEST_ENGAGEMENT_ENTID']
-  const idmapOverridden = null != idmapEnvVal && idmapEnvVal.trim().startsWith('{')
-
   const env = envOverride({
     'ZEFOY_TIKTOK_BOT_TEST_ENGAGEMENT_ENTID': idmap,
     'ZEFOY_TIKTOK_BOT_TEST_LIVE': 'FALSE',
@@ -127,7 +119,13 @@ function basicSetup(extra?: any) {
 
   const live = 'TRUE' === env.ZEFOY_TIKTOK_BOT_TEST_LIVE
 
+  const transport = createLiveTransport()
   if (live) {
+    const rawIds = process.env['ZEFOY_TIKTOK_BOT_TEST_ENGAGEMENT_ENTID']
+    idmap = rawIds && rawIds.trim() ? JSON.parse(rawIds) : {}
+    if (!idmap || Array.isArray(idmap) || typeof idmap !== 'object') {
+      throw new Error('Live ENTID must be a JSON object')
+    }
     client = new ZefoyTiktokBotSDK(merge([
       // FIRST, so the generated fields below win: sdk-test-control.json's
       // test.client.options adds to the live client, it does not redirect it.
@@ -140,7 +138,8 @@ function basicSetup(extra?: any) {
       // argument at all - so a bare 'extra' silently discarded the apikey
       // and server values above and handed the SDK undefined. Harmless
       // while there was nothing in that object; not harmless now.
-      extra || {}
+      extra || {},
+      { system: { fetch: transport.fetch } }
     ]))
   }
 
@@ -153,7 +152,7 @@ function basicSetup(extra?: any) {
     data: entityData,
     explain: 'TRUE' === env.ZEFOY_TIKTOK_BOT_TEST_EXPLAIN,
     live,
-    syntheticOnly: live && !idmapOverridden,
+    transport,
     now: Date.now(),
   }
 
