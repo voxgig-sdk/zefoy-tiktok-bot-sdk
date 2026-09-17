@@ -107,12 +107,12 @@ local result, err = client:Engagement():create({ url = "example" })
 
 | Language | Package | Install |
 | --- | --- | --- |
-| TypeScript | `@voxgig-sdk/zefoy-tiktok-bot-sdk` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/releases) |
-| Python | `voxgig-sdk-zefoy-tiktok-bot` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/releases) |
-| PHP | `voxgig-sdk/zefoy-tiktok-bot` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/releases) |
+| TypeScript | `@voxgig-sdk/zefoy-tiktok-bot-sdk` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/tags) |
+| Python | `voxgig-sdk-zefoy-tiktok-bot` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/tags) |
+| PHP | `voxgig-sdk/zefoy-tiktok-bot` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/tags) |
 | Golang | `github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/go` | `go get github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/go@latest` |
-| Ruby | `voxgig-sdk-zefoy-tiktok-bot` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/releases) |
-| Lua | `voxgig-sdk-zefoy-tiktok-bot` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/releases) |
+| Ruby | `voxgig-sdk-zefoy-tiktok-bot` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/tags) |
+| Lua | `voxgig-sdk-zefoy-tiktok-bot` | publish pending — [install from git tag](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/tags) |
 | Go CLI | `github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/go-cli` | `go install github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/go-cli/cmd/zefoy-tiktok-bot@latest` |
 | Go MCP server | `github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/go-mcp` | `go get github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/go-mcp@latest` |
 
