@@ -96,31 +96,38 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "amount",
-						"short": "The amount of engagement to acquire (if applicable)",
+						"title": "Amount",
 						"type": "`$INTEGER`",
+						"short": "The amount of engagement to acquire (if applicable)",
 					},
 					map[string]any{
 						"name": "estimatedTime",
-						"short": "Estimated time to complete in seconds",
+						"title": "Estimated Time",
 						"type": "`$INTEGER`",
+						"short": "Estimated time to complete in seconds",
 					},
 					map[string]any{
 						"name": "message",
-						"short": "Response message",
+						"title": "Message",
 						"type": "`$STRING`",
+						"short": "Response message",
 					},
 					map[string]any{
 						"name": "status",
-						"short": "Current status of the boost request",
+						"title": "Status",
 						"type": "`$STRING`",
+						"short": "Current status of the boost request",
 					},
 					map[string]any{
 						"name": "success",
-						"short": "Indicates if the request was successful",
+						"title": "Success",
 						"type": "`$BOOLEAN`",
+						"short": "Indicates if the request was successful",
 					},
 					map[string]any{
 						"name": "type",
+						"title": "Type",
+						"type": "`$STRING`",
 						"op": map[string]any{
 							"create": map[string]any{
 								"req": true,
@@ -128,13 +135,13 @@ func MakeConfig() map[string]any {
 							},
 						},
 						"short": "The type of engagement boosted",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "url",
+						"title": "Url",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The TikTok video or profile URL to boost",
-						"type": "`$STRING`",
 					},
 				},
 				"name": "engagement",
@@ -144,7 +151,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/api/boost",
@@ -156,15 +162,17 @@ func MakeConfig() map[string]any {
 										"lit": "boost",
 									},
 								},
-								"select": map[string]any{},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"api",
 									"boost",
 								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{},
+								"select": map[string]any{},
 							},
 						},
 					},

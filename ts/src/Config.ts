@@ -16,12 +16,6 @@ const FEATURE_CLASS: Record<string, typeof BaseFeature> = {
 }
 
 
-// Per-feature plugin DEFINITIONS (voxgig/plugin `Definition` values), from
-// the model's active plugin groups. A feature that takes a `plugins` option
-// (secrets over sekreto) reads its own entry; a feature with no plugins has
-// none. Named imports above make each definition statically reachable, so
-// an SDK carries exactly the plugin modules its model selects — the same
-// leanness the old side-effect registry imports bought, without a registry.
 const FEATURE_PLUGINS: Record<string, any[]> = {
   
 }
@@ -32,7 +26,6 @@ class Config {
   makeFeature(this: any, fn: string) {
     const fc = FEATURE_CLASS[fn]
     const fi = new fc()
-    // TODO: errors etc
     return fi
   }
 
@@ -145,45 +138,52 @@ class Config {
       "fields": [
         {
           "name": "amount",
-          "short": "The amount of engagement to acquire (if applicable)",
-          "type": "`$INTEGER`"
+          "title": "Amount",
+          "type": "`$INTEGER`",
+          "short": "The amount of engagement to acquire (if applicable)"
         },
         {
           "name": "estimatedTime",
-          "short": "Estimated time to complete in seconds",
-          "type": "`$INTEGER`"
+          "title": "Estimated Time",
+          "type": "`$INTEGER`",
+          "short": "Estimated time to complete in seconds"
         },
         {
           "name": "message",
-          "short": "Response message",
-          "type": "`$STRING`"
+          "title": "Message",
+          "type": "`$STRING`",
+          "short": "Response message"
         },
         {
           "name": "status",
-          "short": "Current status of the boost request",
-          "type": "`$STRING`"
+          "title": "Status",
+          "type": "`$STRING`",
+          "short": "Current status of the boost request"
         },
         {
           "name": "success",
-          "short": "Indicates if the request was successful",
-          "type": "`$BOOLEAN`"
+          "title": "Success",
+          "type": "`$BOOLEAN`",
+          "short": "Indicates if the request was successful"
         },
         {
           "name": "type",
+          "title": "Type",
+          "type": "`$STRING`",
           "op": {
             "create": {
               "req": true,
               "type": "`$STRING`"
             }
           },
-          "short": "The type of engagement boosted",
-          "type": "`$STRING`"
+          "short": "The type of engagement boosted"
         },
         {
           "name": "url",
+          "title": "Url",
+          "type": "`$STRING`",
           "req": true,
-          "short": "The TikTok video or profile URL to boost",
-          "type": "`$STRING`"
+          "short": "The TikTok video or profile URL to boost"
         }
       ],
       "name": "engagement",
@@ -193,7 +193,6 @@ class Config {
           "name": "create",
           "points": [
             {
-              "args": {},
               "kind": "http",
               "method": "POST",
               "orig": "/api/boost",
@@ -205,15 +204,17 @@ class Config {
                   "lit": "boost"
                 }
               ],
-              "select": {},
+              "parts": [
+                "api",
+                "boost"
+              ],
+              "rename": {},
               "transform": {
                 "req": "`reqdata`",
                 "res": "`body`"
               },
-              "parts": [
-                "api",
-                "boost"
-              ]
+              "args": {},
+              "select": {}
             }
           ]
         }

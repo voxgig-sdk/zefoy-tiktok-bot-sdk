@@ -2,21 +2,37 @@
 
 from __future__ import annotations
 import json
+import threading
+from http.cookiejar import DefaultCookiePolicy
 from projectname_sdk.utility.voxgig_struct import voxgig_struct as vs
 
 
 # Default User-Agent — many CDNs (notably Cloudflare) reject requests with
-# Python's default urllib UA ("Python-urllib/3.x"), returning 403 before
-# the request even reaches the origin. Set a Mozilla-shaped UA so the SDK
-# behaves like every other HTTP client by default. Users can still override
-# by passing a User-Agent header in fetchdef.
+# a library's default UA, returning 403 before the request even reaches
+# the origin. Set a Mozilla-shaped UA so the SDK behaves like every other
+# HTTP client by default. Users can still override by passing a User-Agent
+# header in fetchdef.
 _DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; ZefoyTiktokBotSDK/1.0)"
 
 
-def _default_http_fetch(fullurl, fetchdef):
-    import urllib.request
-    import urllib.error
+_SESSION = None
+_SESSION_LOCK = threading.Lock()
 
+
+def _session():
+    # Pool connections without retaining response cookies between calls.
+    global _SESSION
+    if _SESSION is None:
+        import requests
+        with _SESSION_LOCK:
+            if _SESSION is None:
+                session = requests.Session()
+                session.cookies.set_policy(DefaultCookiePolicy(allowed_domains=[]))
+                _SESSION = session
+    return _SESSION
+
+
+def _default_http_fetch(fullurl, fetchdef):
     method = fetchdef.get("method", "GET")
     body_str = fetchdef.get("body")
     headers = fetchdef.get("headers", {})
@@ -26,75 +42,57 @@ def _default_http_fetch(fullurl, fetchdef):
 
     data = body_str.encode("utf-8") if body_str is not None else None
 
-    req = urllib.request.Request(fullurl, data=data, method=method)
+    req_headers = {}
     has_ua = False
     for k, v in headers.items():
         if k.lower() == "user-agent":
             has_ua = True
-        req.add_header(k, v)
+        req_headers[k] = v
     if not has_ua:
-        req.add_header("User-Agent", _DEFAULT_USER_AGENT)
+        req_headers["User-Agent"] = _DEFAULT_USER_AGENT
 
     # Manual redirects: fetchdef["redirect"] == "manual" surfaces a 3xx as
-    # an ordinary response instead of auto-following it — urllib would
-    # otherwise replay the request, headers included, against whatever host
-    # Location names. Set by the station feature's transport middleware
-    # under an egress hosts policy (mirrors the ts fetch option).
-    opener = None
-    if fetchdef.get("redirect") == "manual":
-        class _NoRedirect(urllib.request.HTTPRedirectHandler):
-            def redirect_request(self, req, fp, code, msg, headers, newurl):
-                return None
-        opener = urllib.request.build_opener(_NoRedirect)
+    # an ordinary response instead of auto-following it, which would replay
+    # the request, headers included, against whatever host Location names.
+    # Set by the station feature's transport middleware under an egress
+    # hosts policy (mirrors the ts fetch option).
+    kwargs = {"allow_redirects": fetchdef.get("redirect") != "manual"}
+
+    proxy = fetchdef.get("proxy")
+    if isinstance(proxy, str) and proxy:
+        kwargs["proxies"] = {"http": proxy, "https": proxy}
+
+    timeout = fetchdef.get("timeout")
+    if isinstance(timeout, (int, float)) and timeout > 0:
+        kwargs["timeout"] = timeout
 
     try:
-        resp = opener.open(req) if opener is not None else urllib.request.urlopen(req)
-        body = resp.read().decode("utf-8")
-        resp_headers = {}
-        for k, v in resp.getheaders():
-            resp_headers[k.lower()] = v
-
-        json_body = None
-        if len(body) > 0:
-            try:
-                json_body = json.loads(body)
-            except Exception:
-                pass
-
-        status = resp.getcode()
-        status_text = "OK" if status < 400 else "Error"
-
-        return {
-            "status": status,
-            "statusText": status_text,
-            "headers": resp_headers,
-            "json": lambda: json_body,
-            "body": body,
-        }, None
-    except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8")
-        resp_headers = {}
-        for k, v in e.headers.items():
-            resp_headers[k.lower()] = v
-
-        json_body = None
-        if len(body) > 0:
-            try:
-                json_body = json.loads(body)
-            except Exception:
-                pass
-
-        status_text = "OK" if e.code < 400 else "Error"
-
-        return {
-            "status": e.code,
-            "statusText": status_text,
-            "headers": resp_headers,
-            "json": lambda: json_body,
-            "body": body,
-        }, None
+        resp = _session().request(method, fullurl, data=data, headers=req_headers, **kwargs)
+        body = resp.content.decode("utf-8")
     except Exception as e:
         return None, str(e)
+
+    resp_headers = {}
+    for k, v in resp.headers.items():
+        resp_headers[k.lower()] = v
+
+    json_body = None
+    if len(body) > 0:
+        try:
+            json_body = json.loads(body)
+        except Exception:
+            pass
+
+    status = resp.status_code
+    status_text = resp.reason or ("OK" if status < 400 else "Error")
+
+    return {
+        "status": status,
+        "statusText": status_text,
+        "headers": resp_headers,
+        "json": lambda: json_body,
+        "body": body,
+    }, None
 
 
 def fetcher_util(ctx, fullurl, fetchdef):

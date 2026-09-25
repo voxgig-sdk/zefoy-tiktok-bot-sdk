@@ -1,7 +1,7 @@
 // Typed models for the ZefoyTiktokBot SDK.
 //
-// GENERATED from the API model: main.kit.entity.<e>.fields[] and per-op
-// params (op.<name>.points[].args.params[]). Field/param types come from the
+// GENERATED from the API model: main.kit.entity.<e>.fields{} and per-op
+// params (op.<name>.points[].g.params[]). Field/param types come from the
 // canonical type sentinels via @voxgig/sdkgen canonToType (source of truth:
 // @voxgig/apidef VALID_CANON). Do not edit by hand.
 package entity
@@ -14,13 +14,6 @@ import (
 
 // Engagement is the typed data model for the engagement entity.
 type Engagement struct {
-	Amount *int `json:"amount,omitempty"`
-	EstimatedTime *int `json:"estimatedTime,omitempty"`
-	Message *string `json:"message,omitempty"`
-	Status *string `json:"status,omitempty"`
-	Success *bool `json:"success,omitempty"`
-	Type *string `json:"type,omitempty"`
-	Url string `json:"url"`
 }
 
 // EngagementCreateData is the typed request payload for Engagement.CreateTyped.

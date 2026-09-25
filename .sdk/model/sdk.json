@@ -24,69 +24,142 @@
         "repr": "auto"
       },
       "contributor": {},
+      "doc": {
+        "active": true,
+        "assets": {
+          "path": ".sdk/doc/assets"
+        },
+        "brand": {
+          "label": "",
+          "notice": "",
+          "shortNotice": "",
+          "url": ""
+        },
+        "ci": {
+          "active": true,
+          "branch": "main"
+        },
+        "content": {
+          "path": ".sdk/doc/content"
+        },
+        "edition": {
+          "summary": {
+            "active": true,
+            "base": "node_modules/@voxgig/docgen/project/.sdk",
+            "brand": {},
+            "filter": {
+              "entities": [],
+              "features": [],
+              "targets": []
+            },
+            "kind": "summary",
+            "name": "summary",
+            "origname": "",
+            "output": {
+              "path": "SUMMARY.md"
+            },
+            "package": "@voxgig/docgen",
+            "published": false,
+            "site": {
+              "active": true
+            },
+            "style": {},
+            "title": ""
+          }
+        },
+        "qa": {
+          "vocabulary": []
+        },
+        "style": {
+          "color": {
+            "accent": "#00c6d8",
+            "background": "#f5f5f9",
+            "darkBackground": "#0f1117",
+            "darkText": "#e6edf3",
+            "primary": "#e70042",
+            "text": "#0a0a0a"
+          },
+          "font": "Nunito, system-ui, sans-serif",
+          "fontFile": "",
+          "headingFont": "Nunito, system-ui, sans-serif",
+          "headingFontFile": "",
+          "logo": "",
+          "mode": "light",
+          "mono": "ui-monospace, monospace",
+          "monoFile": ""
+        },
+        "target": {}
+      },
       "entity": {
         "engagement": {
           "active": true,
           "alias": {
             "field": {}
           },
-          "fields": [
-            {
-              "active": true,
-              "name": "amount",
-              "req": false,
-              "short": "The amount of engagement to acquire (if applicable)",
-              "type": "`$INTEGER`"
+          "fields": {
+            "amount": {
+              "a": true,
+              "h": "Amount",
+              "n": "amount",
+              "r": false,
+              "sh": "The amount of engagement to acquire (if applicable)",
+              "t": "`$INTEGER`"
             },
-            {
-              "active": true,
-              "name": "estimatedTime",
-              "req": false,
-              "short": "Estimated time to complete in seconds",
-              "type": "`$INTEGER`"
+            "estimatedTime": {
+              "a": true,
+              "h": "Estimated Time",
+              "n": "estimatedTime",
+              "r": false,
+              "sh": "Estimated time to complete in seconds",
+              "t": "`$INTEGER`"
             },
-            {
-              "active": true,
-              "name": "message",
-              "req": false,
-              "short": "Response message",
-              "type": "`$STRING`"
+            "message": {
+              "a": true,
+              "h": "Message",
+              "n": "message",
+              "r": false,
+              "sh": "Response message",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "status",
-              "req": false,
-              "short": "Current status of the boost request",
-              "type": "`$STRING`"
+            "status": {
+              "a": true,
+              "h": "Status",
+              "n": "status",
+              "r": false,
+              "sh": "Current status of the boost request",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "success",
-              "req": false,
-              "short": "Indicates if the request was successful",
-              "type": "`$BOOLEAN`"
+            "success": {
+              "a": true,
+              "h": "Success",
+              "n": "success",
+              "r": false,
+              "sh": "Indicates if the request was successful",
+              "t": "`$BOOLEAN`"
             },
-            {
-              "active": true,
-              "name": "type",
+            "type": {
+              "a": true,
+              "h": "Type",
+              "n": "type",
               "op": {
                 "create": {
                   "req": true,
                   "type": "`$STRING`"
                 }
               },
-              "req": false,
-              "short": "The type of engagement boosted",
-              "type": "`$STRING`"
+              "r": false,
+              "sh": "The type of engagement boosted",
+              "t": "`$STRING`"
             },
-            {
-              "active": true,
-              "name": "url",
-              "req": true,
-              "short": "The TikTok video or profile URL to boost",
-              "type": "`$STRING`"
+            "url": {
+              "a": true,
+              "h": "Url",
+              "n": "url",
+              "r": true,
+              "sh": "The TikTok video or profile URL to boost",
+              "t": "`$STRING`"
             }
-          ],
+          },
           "name": "engagement",
           "op": {
             "create": {
@@ -94,18 +167,19 @@
               "name": "create",
               "points": [
                 {
-                  "active": true,
-                  "args": {},
-                  "contract": {
+                  "a": true,
+                  "co": {
                     "id": "POST /api/boost",
-                    "json": "{\"operationId\":\"boostEngagement\",\"parameters\":[],\"protocol\":\"http\",\"requestBody\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"amount\":{\"description\":\"The amount of engagement to acquire (if applicable)\",\"example\":100,\"minimum\":1,\"type\":\"integer\"},\"type\":{\"description\":\"The type of engagement to boost\",\"enum\":[\"likes\",\"followers\",\"shares\",\"views\"],\"example\":\"likes\",\"type\":\"string\"},\"url\":{\"description\":\"The TikTok video or profile URL to boost\",\"example\":\"https://www.tiktok.com/@username/video/1234567890123456789\",\"type\":\"string\"}},\"required\":[\"url\",\"type\"],\"type\":\"object\"}}},\"required\":true},\"responses\":{\"200\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"estimatedTime\":{\"description\":\"Estimated time to complete in seconds\",\"example\":300,\"type\":\"integer\"},\"message\":{\"description\":\"Response message\",\"example\":\"Engagement boost initiated successfully\",\"type\":\"string\"},\"status\":{\"description\":\"Current status of the boost request\",\"example\":\"processing\",\"type\":\"string\"},\"success\":{\"description\":\"Indicates if the request was successful\",\"example\":true,\"type\":\"boolean\"},\"type\":{\"description\":\"The type of engagement boosted\",\"example\":\"likes\",\"type\":\"string\"}},\"type\":\"object\"}}},\"description\":\"Engagement boost request successfully processed\"},\"400\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"code\":{\"description\":\"Error code\",\"example\":\"INVALID_SESSION\",\"type\":\"string\"},\"error\":{\"description\":\"Error message\",\"example\":\"Invalid session ID or Cloudflare protection active\",\"type\":\"string\"},\"success\":{\"description\":\"Indicates if the request was successful\",\"example\":false,\"type\":\"boolean\"}},\"type\":\"object\"}}},\"description\":\"Bad request - Invalid parameters\"},\"401\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"code\":{\"description\":\"Error code\",\"example\":\"INVALID_SESSION\",\"type\":\"string\"},\"error\":{\"description\":\"Error message\",\"example\":\"Invalid session ID or Cloudflare protection active\",\"type\":\"string\"},\"success\":{\"description\":\"Indicates if the request was successful\",\"example\":false,\"type\":\"boolean\"}},\"type\":\"object\"}}},\"description\":\"Unauthorized - Invalid or missing session ID\"},\"403\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"code\":{\"description\":\"Error code\",\"example\":\"INVALID_SESSION\",\"type\":\"string\"},\"error\":{\"description\":\"Error message\",\"example\":\"Invalid session ID or Cloudflare protection active\",\"type\":\"string\"},\"success\":{\"description\":\"Indicates if the request was successful\",\"example\":false,\"type\":\"boolean\"}},\"type\":\"object\"}}},\"description\":\"Forbidden - Cloudflare protection or rate limit exceeded\"},\"429\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"code\":{\"description\":\"Error code\",\"example\":\"INVALID_SESSION\",\"type\":\"string\"},\"error\":{\"description\":\"Error message\",\"example\":\"Invalid session ID or Cloudflare protection active\",\"type\":\"string\"},\"success\":{\"description\":\"Indicates if the request was successful\",\"example\":false,\"type\":\"boolean\"}},\"type\":\"object\"}}},\"description\":\"Too many requests - Rate limit exceeded\"},\"500\":{\"content\":{\"application/json\":{\"schema\":{\"properties\":{\"code\":{\"description\":\"Error code\",\"example\":\"INVALID_SESSION\",\"type\":\"string\"},\"error\":{\"description\":\"Error message\",\"example\":\"Invalid session ID or Cloudflare protection active\",\"type\":\"string\"},\"success\":{\"description\":\"Indicates if the request was successful\",\"example\":false,\"type\":\"boolean\"}},\"type\":\"object\"}}},\"description\":\"Internal server error\"}},\"security\":[{\"sessionAuth\":[]}],\"securitySchemes\":{\"cloudflareAuth\":{\"description\":\"Cloudflare clearance cookie required for bypassing Cloudflare protection\",\"in\":\"cookie\",\"name\":\"cf_clearance\",\"type\":\"apiKey\"},\"sessionAuth\":{\"description\":\"Session ID obtained from zefoy.com cookies. You need to manually obtain this from the browser's cookie tab when visiting zefoy.com\",\"in\":\"cookie\",\"name\":\"PHPSESSID\",\"type\":\"apiKey\"}},\"securitySource\":\"operation\"}",
                     "source": "openapi3",
-                    "version": 1
+                    "version": 2
                   },
-                  "kind": "http",
-                  "method": "POST",
-                  "orig": "/api/boost",
-                  "segments": [
+                  "g": {},
+                  "k": "http",
+                  "m": "POST",
+                  "o": "/api/boost",
+                  "q": {},
+                  "r": {},
+                  "s": [
                     {
                       "lit": "api"
                     },
@@ -113,8 +187,7 @@
                       "lit": "boost"
                     }
                   ],
-                  "select": {},
-                  "transform": {
+                  "t": {
                     "req": "`reqdata`",
                     "res": "`body`"
                   }
@@ -543,15 +616,15 @@
           "param": {},
           "step": [
             {
-              "active": true,
-              "data": {},
-              "input": {
+              "a": true,
+              "d": {},
+              "i": {
                 "ref": "engagement_ref01"
               },
-              "match": {},
-              "op": "create",
-              "spec": [],
-              "valid": []
+              "m": {},
+              "o": "create",
+              "s": [],
+              "v": []
             }
           ]
         }

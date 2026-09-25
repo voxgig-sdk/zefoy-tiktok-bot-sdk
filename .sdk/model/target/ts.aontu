@@ -1,0 +1,51 @@
+
+main: kit: target: ts: {
+
+  title: TypeScript
+  ext: ts
+  comment: line: "//"
+  module: name: 'zefoy-tiktok-bot'
+  base: 'node_modules/@voxgig/sdkgen/project/.sdk'
+  package: '@voxgig/sdkgen'
+
+  # Applicability (docs/design/feature-tags.md). A vendored sekreto port
+  # lives in this target's feature container, so a feature that resolves
+  # secrets through sekreto can apply here.
+  provides: { sekreto: true, schema: true }
+
+  # Files earlier toolchains generated that this target has RETIRED
+  # (vendor-tag rollout): the hand-written runner and the omni compat
+  # shim, and the pre-reshape sekreto shapes. `doctor` reports leftovers;
+  # `doctor prune` deletes them.
+  superseded: [
+    'test/runner.ts'
+    'test/vendor/omni/compat.ts'
+    'src/feature/secrets/sekreto/Providers.ts'
+    'src/feature/secrets/sekreto/Sigv4.ts'
+    'src/feature/secrets/sekreto/provider/Registry.ts'
+    'src/feature/secrets/sekreto/provider/http.ts'
+  ]
+
+  deps: &: {
+    kind: *'prod' | string
+  }
+
+  deps: {
+    'typescript': { active: true, version: '^5.9.3', kind: dev }
+    '@types/node': { active: true, version: '^25.6.0', kind: dev }
+  }
+}
+
+
+main: kit: feature: &: target: ts: deps: &: {
+  kind: *'prod' | string # 'peer' |'dev'
+}
+
+
+main: kit: target: ts: publish: {
+  registry: {
+    name: 'npm'
+    url: 'https://registry.npmjs.org'
+    vault: { recipe: 'npm', alias: 'npm' }
+  }
+}

@@ -1,7 +1,7 @@
 # ZefoyTiktokBot Rb SDK: generated schemas. Do not edit.
 #
 # Generated from the model: `main.kit.optspec` and each feature's
-# `config.options` for OPTSPEC; entity `fields[].type` for ENTITYSPEC.
+# `config.options` for OPTSPEC; entity `fields{}.type` for ENTITYSPEC.
 
 require 'json'
 

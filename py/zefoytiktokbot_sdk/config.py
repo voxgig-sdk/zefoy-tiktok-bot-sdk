@@ -121,31 +121,38 @@ def make_config():
         "fields": [
           {
             "name": "amount",
-            "short": "The amount of engagement to acquire (if applicable)",
+            "title": "Amount",
             "type": "`$INTEGER`",
+            "short": "The amount of engagement to acquire (if applicable)",
           },
           {
             "name": "estimatedTime",
-            "short": "Estimated time to complete in seconds",
+            "title": "Estimated Time",
             "type": "`$INTEGER`",
+            "short": "Estimated time to complete in seconds",
           },
           {
             "name": "message",
-            "short": "Response message",
+            "title": "Message",
             "type": "`$STRING`",
+            "short": "Response message",
           },
           {
             "name": "status",
-            "short": "Current status of the boost request",
+            "title": "Status",
             "type": "`$STRING`",
+            "short": "Current status of the boost request",
           },
           {
             "name": "success",
-            "short": "Indicates if the request was successful",
+            "title": "Success",
             "type": "`$BOOLEAN`",
+            "short": "Indicates if the request was successful",
           },
           {
             "name": "type",
+            "title": "Type",
+            "type": "`$STRING`",
             "op": {
               "create": {
                 "req": True,
@@ -153,13 +160,13 @@ def make_config():
               },
             },
             "short": "The type of engagement boosted",
-            "type": "`$STRING`",
           },
           {
             "name": "url",
+            "title": "Url",
+            "type": "`$STRING`",
             "req": True,
             "short": "The TikTok video or profile URL to boost",
-            "type": "`$STRING`",
           },
         ],
         "name": "engagement",
@@ -169,7 +176,6 @@ def make_config():
             "name": "create",
             "points": [
               {
-                "args": {},
                 "kind": "http",
                 "method": "POST",
                 "orig": "/api/boost",
@@ -181,15 +187,17 @@ def make_config():
                     "lit": "boost",
                   },
                 ],
-                "select": {},
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
                 "parts": [
                   "api",
                   "boost",
                 ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {},
+                "select": {},
               },
             ],
           },

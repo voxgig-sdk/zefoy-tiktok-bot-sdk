@@ -1,0 +1,97 @@
+# Entity: engagement
+
+main: kit: entity: engagement: {
+
+  alias: field: {}
+
+  fields: {
+    amount: {
+      h: "Amount"
+      n: "amount"
+      r: false
+      sh: "The amount of engagement to acquire (if applicable)"
+      t: "`$INTEGER`"
+    }
+    estimatedTime: {
+      h: "Estimated Time"
+      n: "estimatedTime"
+      r: false
+      sh: "Estimated time to complete in seconds"
+      t: "`$INTEGER`"
+    }
+    message: {
+      h: "Message"
+      n: "message"
+      r: false
+      sh: "Response message"
+      t: "`$STRING`"
+    }
+    status: {
+      h: "Status"
+      n: "status"
+      r: false
+      sh: "Current status of the boost request"
+      t: "`$STRING`"
+    }
+    success: {
+      h: "Success"
+      n: "success"
+      r: false
+      sh: "Indicates if the request was successful"
+      t: "`$BOOLEAN`"
+    }
+    type: {
+      h: "Type"
+      n: "type"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The type of engagement boosted"
+      t: "`$STRING`"
+    }
+    url: {
+      h: "Url"
+      n: "url"
+      r: true
+      sh: "The TikTok video or profile URL to boost"
+      t: "`$STRING`"
+    }
+  }
+
+  name: "engagement"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /api/boost"
+            source: "openapi3"
+            version: 2
+          }
+          m: "POST"
+          o: "/api/boost"
+          s: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "boost"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}
