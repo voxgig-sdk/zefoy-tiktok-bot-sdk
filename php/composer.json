@@ -1,5 +1,5 @@
 {
-  "name": "voxgig-sdk/zefoy-tiktok-bot",
+  "name": "voxgig-sdk/zefoy-tiktok-bot-sdk",
   "description": "Unofficial generated PHP SDK for the Zefoy TikTok Bot public API. Not affiliated with or endorsed by the upstream API provider.",
   "type": "library",
   "keywords": ["voxgig", "sdk", "generated-sdk", "openapi", "api-client", "zefoy-tiktok-bot"],
