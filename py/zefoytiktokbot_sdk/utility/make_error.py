@@ -46,19 +46,22 @@ def make_error_util(ctx, err):
 
     spec = ctx.spec
 
-    if ctx.ctrl.explain is not None:
-        ctx.ctrl.explain["err"] = {"message": msg}
+    sdk_err = ZefoyTiktokBotError(
+        err.code if isinstance(err, ZefoyTiktokBotError) else "", msg, ctx)
 
-    sdk_err = ZefoyTiktokBotError("", msg, ctx)
+    # The context stays reachable for a debugger (a slot on the error), and
+    # the error itself is cleaned in place; result and spec are cleaned
+    # COPIES, so masking them cannot mask the pipeline's own objects.
+    ctx.utility.clean(ctx, sdk_err)
     sdk_err.result = ctx.utility.clean(ctx, result)
     sdk_err.spec = ctx.utility.clean(ctx, spec)
+
+    if ctx.ctrl.explain is not None:
+        ctx.ctrl.explain["err"] = {"message": msg}
 
     # Promote the HTTP status to the top level, so a consumer can branch on
     # `err.status` / `err.not_found` instead of reaching into `err.result`.
     sdk_err.status = -1 if result.status is None else result.status
-
-    if isinstance(err, ZefoyTiktokBotError):
-        sdk_err.code = err.code
 
     ctx.ctrl.err = sdk_err
 

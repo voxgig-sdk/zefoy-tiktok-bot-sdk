@@ -37,6 +37,8 @@ require_once __DIR__ . '/TransformResponse.php';
 
 ZefoyTiktokBotUtility::setRegistrar(function (ZefoyTiktokBotUtility $u): void {
     $u->clean = [ZefoyTiktokBotClean::class, 'call'];
+    $u->clean_add = [ZefoyTiktokBotClean::class, 'add'];
+    $u->clean_explain = [ZefoyTiktokBotDone::class, 'clean_explain'];
     $u->done = [ZefoyTiktokBotDone::class, 'call'];
     $u->make_error = [ZefoyTiktokBotMakeError::class, 'call'];
     $u->feature_add = [ZefoyTiktokBotFeatureAdd::class, 'call'];

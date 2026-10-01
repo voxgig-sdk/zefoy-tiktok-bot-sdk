@@ -33,6 +33,8 @@ require_relative 'transform_response'
 
 ZefoyTiktokBotUtility.registrar = ->(u) {
   u.clean = ZefoyTiktokBotUtilities::Clean
+  u.clean_add = ZefoyTiktokBotUtilities::CleanAdd
+  u.clean_explain = ZefoyTiktokBotUtilities::CleanExplain
   u.done = ZefoyTiktokBotUtilities::Done
   u.make_error = ZefoyTiktokBotUtilities::MakeError
   u.feature_add = ZefoyTiktokBotUtilities::FeatureAdd

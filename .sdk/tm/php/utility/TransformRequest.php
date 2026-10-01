@@ -14,15 +14,16 @@ class ZefoyTiktokBotTransformRequest
         if ($spec) {
             $spec->step = 'reqform';
         }
+        $data = self::omit($ctx->reqdata, self::header_arg_names($point));
         $transform = ZefoyTiktokBotHelpers::to_map(\Voxgig\Struct\Struct::getprop($point, 'transform'));
         if (!$transform) {
-            return self::strip_action($ctx->reqdata);
+            return self::strip_action($data);
         }
         $reqform = \Voxgig\Struct\Struct::getprop($transform, 'req');
         if (!$reqform) {
-            return self::strip_action($ctx->reqdata);
+            return self::strip_action($data);
         }
-        return self::strip_action(\Voxgig\Struct\Struct::transform(['reqdata' => $ctx->reqdata], $reqform));
+        return self::strip_action(\Voxgig\Struct\Struct::transform(['reqdata' => $data], $reqform));
     }
 
     // `$action` selects the point (see MakePoint); it is never an API field,
@@ -30,10 +31,32 @@ class ZefoyTiktokBotTransformRequest
     // never reaches the caller's copy.
     private static function strip_action(mixed $reqdata): mixed
     {
-        if (!is_array($reqdata) || !array_key_exists('$action', $reqdata)) {
+        return self::omit($reqdata, ['$action']);
+    }
+
+    // A header argument travels as a header, which PrepareHeaders sends, so
+    // the body is built from the request data without it.
+    private static function header_arg_names(mixed $point): array
+    {
+        $hl = $point ? \Voxgig\Struct\Struct::getpath($point, 'args.header') : null;
+        $names = [];
+        foreach (is_array($hl) ? $hl : [] as $hd) {
+            $name = \Voxgig\Struct\Struct::getprop($hd, 'name');
+            if (is_string($name) && '' !== $name) {
+                $names[] = $name;
+            }
+        }
+        return $names;
+    }
+
+    private static function omit(mixed $reqdata, array $names): mixed
+    {
+        if (!is_array($reqdata)) {
             return $reqdata;
         }
-        unset($reqdata['$action']);
+        foreach ($names as $name) {
+            unset($reqdata[$name]);
+        }
         return $reqdata;
     }
 }
