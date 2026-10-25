@@ -9,7 +9,7 @@ import { createLiveTransport } from '../../live-runner'
 import { runLiveEntity } from '../../live-entity'
 
 
-import { ZefoyTiktokBotSDK, BaseFeature, stdutil } from '../../..'
+import { ZefoyTiktokBotSDK, BaseFeature, config, stdutil } from '../../..'
 
 import {
   envOverride,
@@ -41,6 +41,18 @@ describe('EngagementEntity', async () => {
   })
 
 
+  test('validate', async (t) => {
+    if (null == (config as any).feature?.validate) {
+      t.skip('feature not present in this SDK: validate')
+      return
+    }
+    const client = ZefoyTiktokBotSDK.test(undefined, { feature: { validate: { active: true } } })
+    await assert.rejects(client.Engagement().create({"amount":"x","type":"x","url":"x"} as any),
+      (err: any) => 'validate_failed' === err.code)
+  })
+
+
+
   test('basic', async (t) => {
 
     const live = 'TRUE' === process.env.ZEFOY_TIKTOK_BOT_TEST_LIVE
@@ -51,7 +63,7 @@ describe('EngagementEntity', async () => {
     
     const setup = basicSetup()
     if (setup.live) {
-      return runLiveEntity(setup, {"active":true,"alias":{"field":{}},"fields":{"amount":{"a":true,"h":"Amount","n":"amount","r":false,"sh":"The amount of engagement to acquire (if applicable)","t":"`$INTEGER`","key$":"amount","index$":0},"estimatedTime":{"a":true,"h":"Estimated Time","n":"estimatedTime","r":false,"sh":"Estimated time to complete in seconds","t":"`$INTEGER`","key$":"estimatedTime","index$":1},"message":{"a":true,"h":"Message","n":"message","r":false,"sh":"Response message","t":"`$STRING`","key$":"message","index$":2},"status":{"a":true,"h":"Status","n":"status","r":false,"sh":"Current status of the boost request","t":"`$STRING`","key$":"status","index$":3},"success":{"a":true,"h":"Success","n":"success","r":false,"sh":"Indicates if the request was successful","t":"`$BOOLEAN`","key$":"success","index$":4},"type":{"a":true,"h":"Type","n":"type","op":{"create":{"req":true,"type":"`$STRING`"}},"r":false,"sh":"The type of engagement boosted","t":"`$STRING`","key$":"type","index$":5},"url":{"a":true,"h":"Url","n":"url","r":true,"sh":"The TikTok video or profile URL to boost","t":"`$STRING`","key$":"url","index$":6}},"name":"engagement","op":{"create":{"input":"data","name":"create","points":[{"a":true,"co":{"id":"POST /api/boost","source":"openapi3","version":2},"g":{},"k":"http","m":"POST","o":"/api/boost","q":{},"r":{},"s":[{"lit":"api"},{"lit":"boost"}],"t":{"req":"`reqdata`","res":"`body`"},"index$":0}],"key$":"create"}},"relations":{"ancestors":[]},"key$":"engagement","name__orig":"engagement","Name":"Engagement","name_":"engagement","name-":"engagement","NAME":"ENGAGEMENT","index$":0}, {"active":true,"entity":"engagement","key$":"BasicEngagementFlow","kind":"basic","name":"BasicEngagementFlow","param":{},"step":[{"a":true,"d":{},"i":{"ref":"engagement_ref01"},"m":{},"o":"create","s":[],"v":[],"index$":0}]}, 'Engagement', {"POST /api/boost":{"protocol":"http","requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["url","type"],"properties":{"url":{"type":"string","description":"The TikTok video or profile URL to boost","example":"https://www.tiktok.com/@username/video/1234567890123456789","key$":"url"},"type":{"type":"string","enum":["likes","followers","shares","views"],"description":"The type of engagement to boost","example":"likes","key$":"type"},"amount":{"type":"integer","description":"The amount of engagement to acquire (if applicable)","minimum":1,"example":100,"key$":"amount"}},"index$":1}}}},"parameters":[]}})
+      return runLiveEntity(setup, {"active":true,"alias":{"field":{}},"fields":{"amount":{"a":true,"h":"Amount","n":"amount","r":false,"sh":"The amount of engagement to acquire (if applicable)","t":"`$INTEGER`","key$":"amount","index$":0},"estimatedTime":{"a":true,"h":"Estimated Time","n":"estimatedTime","r":false,"sh":"Estimated time to complete in seconds","t":"`$INTEGER`","key$":"estimatedTime","index$":1},"message":{"a":true,"h":"Message","n":"message","r":false,"sh":"Response message","t":"`$STRING`","key$":"message","index$":2},"status":{"a":true,"h":"Status","n":"status","r":false,"sh":"Current status of the boost request","t":"`$STRING`","key$":"status","index$":3},"success":{"a":true,"h":"Success","n":"success","r":false,"sh":"Indicates if the request was successful","t":"`$BOOLEAN`","key$":"success","index$":4},"type":{"a":true,"h":"Type","n":"type","op":{"create":{"req":true,"type":"`$STRING`"}},"r":false,"sh":"The type of engagement boosted","t":"`$STRING`","key$":"type","index$":5},"url":{"a":true,"h":"Url","n":"url","r":true,"sh":"The TikTok video or profile URL to boost","t":"`$STRING`","key$":"url","index$":6}},"name":"engagement","op":{"create":{"input":"data","name":"create","points":[{"a":true,"bf":["amount","type","url"],"co":{"id":"POST /api/boost","source":"openapi3","version":2},"g":{},"k":"http","m":"POST","o":"/api/boost","q":{},"r":{},"rs":{"kind":"json","media":"application/json"},"s":[{"lit":"api"},{"lit":"boost"}],"t":{"req":"`reqdata`","res":"`body`"},"index$":0}],"key$":"create"}},"relations":{"ancestors":[]},"key$":"engagement","name__orig":"engagement","Name":"Engagement","name_":"engagement","name-":"engagement","NAME":"ENGAGEMENT","index$":0}, {"active":true,"entity":"engagement","key$":"BasicEngagementFlow","kind":"basic","name":"BasicEngagementFlow","param":{},"step":[{"a":true,"d":{},"i":{"ref":"engagement_ref01"},"m":{},"o":"create","s":[],"v":[],"index$":0}]}, 'Engagement', {"POST /api/boost":{"protocol":"http","requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["url","type"],"properties":{"url":{"type":"string","description":"The TikTok video or profile URL to boost","example":"https://www.tiktok.com/@username/video/1234567890123456789","key$":"url"},"type":{"type":"string","enum":["likes","followers","shares","views"],"description":"The type of engagement to boost","example":"likes","key$":"type"},"amount":{"type":"integer","description":"The amount of engagement to acquire (if applicable)","minimum":1,"example":100,"key$":"amount"}},"index$":1}}}},"parameters":[]}}, { strict: LIVE_STRICT, t })
     }
     const client = setup.client
     const struct = setup.struct
@@ -72,6 +84,12 @@ describe('EngagementEntity', async () => {
 })
 
 
+
+// main.kit.test.live.strict is true (the default is true): a live
+// request that fails, or a live test missing an input it needs,
+// fails the test.
+// An account with no record for a test to read skips it either way.
+const LIVE_STRICT = true
 
 function basicSetup(extra?: any) {
   // TODO: fix test def options

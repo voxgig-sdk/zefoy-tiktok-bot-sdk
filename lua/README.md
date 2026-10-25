@@ -12,7 +12,7 @@ It exposes the API as capitalised, semantic **Entities** — e.g. `client:Engage
 
 ## Install
 This package is not yet published to LuaRocks. Install it from the
-GitHub release tag (`lua/vX.Y.Z`, see [Releases](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/releases)),
+GitHub release tag (`lua/vX.Y.Z`, see [Tags](https://github.com/voxgig-sdk/zefoy-tiktok-bot-sdk/tags)),
 or add the source directory to your `LUA_PATH`:
 
 ```bash
@@ -23,7 +23,7 @@ export LUA_PATH="path/to/lua/?.lua;path/to/lua/?/init.lua;;"
 ## Tutorial: your first API call
 
 This tutorial walks through creating a client, listing entities, and
-loading a specific record.
+loading a specific record. The client sends the API key as the `PHPSESSID` cookie.
 
 ### 1. Create a client
 
@@ -39,7 +39,7 @@ local client = sdk.new({
 
 ```lua
 -- Create
-local created, err = client:Engagement():create({ url = "example_url" })
+local created, err = client:Engagement():create({ type = "example_type", url = "example_url" })
 if err then error(err) end
 
 ```
@@ -51,7 +51,7 @@ Entity operations return `(value, err)`. Check `err` before using
 the value:
 
 ```lua
-local engagement, err = client:Engagement():create({ url = "example" })
+local engagement, err = client:Engagement():create({ type = "example", url = "example" })
 if err then error(err) end
 ```
 
@@ -109,8 +109,8 @@ Create a mock client for unit testing — no server required:
 ```lua
 local client = sdk.test()
 
-local result, err = client:Engagement():create({ url = "example" })
--- result is the returned data; err is set on failure
+local result, err = client:Engagement():create({ type = "example", url = "example" })
+-- result is the entity; data_get() reads its mock record; err is set on failure
 ```
 
 ### Use a custom fetch function
@@ -198,7 +198,7 @@ All entities share the same interface.
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `create` | `(reqdata, ctrl) -> any, err` | Create a new entity. |
+| `create` | `(reqdata, ctrl) -> any, err` | Create a new entity, and return it. |
 | `data_get` | `() -> table` | Get entity data. |
 | `data_set` | `(data)` | Set entity data. |
 | `match_get` | `() -> table` | Get entity match criteria. |
@@ -208,18 +208,18 @@ All entities share the same interface.
 
 ### Result shape
 
-Entity operations return `(value, err)`. The `value` is the operation's
-data **directly** — there is no wrapper:
+Entity operations return `(value, err)`. The `value` is the entity
+itself — there is no wrapper:
 
 | Operation | `value` |
 | --- | --- |
-| `create` | the entity record (a `table`) |
+| `create` | the entity, whose `data_get()` reads its record (a `table`) |
 
 Check `err` first (it is non-`nil` on failure), then use `value`:
 
     local engagement, err = client:Engagement():list()
     if err then error(err) end
-    -- engagement is the record list
+    -- engagement is an array of entities, one per record
 
 Only `direct()` returns a response envelope — a `table` with `ok`,
 `status`, `headers`, and `data` keys.
@@ -273,6 +273,7 @@ Create an instance: `local engagement = client:Engagement(nil)`
 
 ```lua
 local engagement, err = client:Engagement():create({
+  type = "example_type", -- string
   url = "example_url", -- string
 })
 ```
@@ -440,7 +441,7 @@ stores the returned data and match criteria internally.
 
 ```lua
 local engagement = client:Engagement()
-engagement:create({ url = "example" })
+engagement:create({ type = "example", url = "example" })
 
 -- engagement:data_get() now returns the engagement data from the last create
 -- engagement:match_get() returns the last match criteria

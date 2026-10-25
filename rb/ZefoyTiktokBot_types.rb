@@ -46,29 +46,13 @@ Engagement = Struct.new(
 # @!attribute [rw] amount
 #   @return [Integer, nil]
 #
-# @!attribute [rw] estimatedTime
-#   @return [Integer, nil]
-#
-# @!attribute [rw] message
-#   @return [String, nil]
-#
-# @!attribute [rw] status
-#   @return [String, nil]
-#
-# @!attribute [rw] success
-#   @return [Boolean, nil]
-#
 # @!attribute [rw] type
-#   @return [String, nil]
+#   @return [String]
 #
 # @!attribute [rw] url
 #   @return [String]
 EngagementCreateData = Struct.new(
   :amount,
-  :estimatedTime,
-  :message,
-  :status,
-  :success,
   :type,
   :url,
   keyword_init: true

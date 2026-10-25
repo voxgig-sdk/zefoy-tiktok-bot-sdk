@@ -17,11 +17,7 @@
 
 ---@class EngagementCreateData
 ---@field amount? number
----@field estimatedTime? number
----@field message? string
----@field status? string
----@field success? boolean
----@field type? string
+---@field type string
 ---@field url string
 
 local M = {}

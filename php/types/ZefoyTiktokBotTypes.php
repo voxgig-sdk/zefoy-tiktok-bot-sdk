@@ -28,11 +28,7 @@ class Engagement
 class EngagementCreateData
 {
     public ?int $amount = null;
-    public ?int $estimatedTime = null;
-    public ?string $message = null;
-    public ?string $status = null;
-    public ?bool $success = null;
-    public ?string $type = null;
+    public string $type;
     public string $url;
 }
 

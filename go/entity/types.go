@@ -19,11 +19,7 @@ type Engagement struct {
 // EngagementCreateData is the typed request payload for Engagement.CreateTyped.
 type EngagementCreateData struct {
 	Amount *int `json:"amount,omitempty"`
-	EstimatedTime *int `json:"estimatedTime,omitempty"`
-	Message *string `json:"message,omitempty"`
-	Status *string `json:"status,omitempty"`
-	Success *bool `json:"success,omitempty"`
-	Type *string `json:"type,omitempty"`
+	Type string `json:"type"`
 	Url string `json:"url"`
 }
 

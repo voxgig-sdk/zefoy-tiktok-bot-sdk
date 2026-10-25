@@ -46,9 +46,9 @@ class PlClient
 // records the data it was given.
 class PlEntityItem
 {
-    public array $data = [];
+    public mixed $data = [];
 
-    public function data_set(array $d): void
+    public function data_set(mixed $d): void
     {
         $this->data = $d;
     }
@@ -115,6 +115,20 @@ class PipelineTest extends TestCase
     private static function code(mixed $err): string
     {
         return ($err instanceof ZefoyTiktokBotError) ? $err->sdk_code : '';
+    }
+
+    // An object is a map to the struct port, so it is a map to a cookie
+    // argument: its properties go out as pairs, read through the port.
+    public function test_prepare_headers_cookie_object(): void
+    {
+        $utility = self::utility();
+        $ctx = self::ctx([
+            'utility' => $utility,
+            'point' => ['args' => ['cookie' => [['name' => 'prefs', 'orig' => 'prefs', 'kind' => 'cookie']]]],
+            'reqmatch' => ['prefs' => (object) ['size' => 2, 'lang' => 'en gb']],
+        ]);
+        $headers = ($utility->prepare_headers)($ctx);
+        $this->assertSame('lang=en%20gb; size=2', $headers['cookie'] ?? null);
     }
 
 
@@ -351,7 +365,7 @@ class PipelineTest extends TestCase
         $ctx = self::ctx([
             'entity' => $entity,
             'spec' => new ZefoyTiktokBotSpec(['step' => 's']),
-            'result' => new ZefoyTiktokBotResult(['ok' => true, 'resdata' => [['a' => 1], ['a' => 2]]]),
+            'result' => new ZefoyTiktokBotResult(['ok' => true, 'resdata' => [['a' => 1], 'b.md']]),
         ]);
         $ctx->op = new ZefoyTiktokBotOperation(['name' => 'list', 'entity' => 'x']);
         [$result, $err] = ZefoyTiktokBotMakeResult::call($ctx);
@@ -359,6 +373,7 @@ class PipelineTest extends TestCase
         $this->assertCount(2, $result->resdata);
         $this->assertCount(2, $entity->made);
         $this->assertSame(['a' => 1], $result->resdata[0]->data);
+        $this->assertSame('b.md', $result->resdata[1]->data);
     }
 
     public function test_make_result_empty_list_yields_empty_resdata(): void
@@ -495,6 +510,32 @@ class PipelineTest extends TestCase
         return self::resp($status, $data, $headers);
     }
 
+
+    // The guard writes to STDERR, so it is read from a child process.
+    public function test_get_only_guard_prints_no_query_credential(): void
+    {
+        if (!function_exists('curl_init') || !function_exists('proc_open')) {
+            $this->markTestSkipped('the GET-only guard sits on the cURL transport');
+        }
+        $sdk = realpath(__DIR__ . '/../zefoytiktokbot_sdk.php');
+        $code = 'require ' . var_export($sdk, true) . ';'
+            . ' [, $err] = ZefoyTiktokBotFetcher::defaultHttpFetch('
+            . '"http://127.0.0.1:9/planet/p1?apikey=GUARDKEY01&x=1", ["method" => "POST"]);'
+            . ' echo $err;';
+        $env = array_merge(getenv(), ['VOXGIG_GETONLY_GUARD' => 'TRUE']);
+        $proc = proc_open([PHP_BINARY, '-r', $code],
+            [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, $env);
+        $out = stream_get_contents($pipes[1]);
+        $errout = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        proc_close($proc);
+
+        $this->assertStringContainsString('[GET-ONLY GUARD] blocked POST /planet/p1', $errout);
+        $this->assertStringContainsString('blocked POST /planet/p1', $out);
+        $this->assertStringNotContainsString('GUARDKEY01', $errout);
+        $this->assertStringNotContainsString('GUARDKEY01', $out);
+    }
 
     // --- make_fetch_def ----------------------------------------------------------
 
@@ -750,7 +791,10 @@ class PipelineTest extends TestCase
         if ('' !== $cred['pair']) {
             // A cookie credential is a `<scheme>=<key>` pair, and the scheme
             // name leaves no room for the option's prefix.
-            $this->assertMatchesRegularExpression(self::COOKIE_PAIR, $cred['value']);
+            // preg_match rather than assertMatchesRegularExpression, which
+            // PHPUnit 8 does not have.
+            $this->assertSame(1, preg_match(self::COOKIE_PAIR, (string) $cred['value']),
+                (string) $cred['value']);
             return;
         }
         // A header credential is prefix-joined; a query credential is the raw

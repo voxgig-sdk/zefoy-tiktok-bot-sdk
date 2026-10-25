@@ -30,13 +30,9 @@ class Engagement(EngagementRequired, total=False):
 
 
 class EngagementCreateDataRequired(TypedDict):
+    type: str
     url: str
 
 
 class EngagementCreateData(EngagementCreateDataRequired, total=False):
     amount: int
-    estimatedTime: int
-    message: str
-    status: str
-    success: bool
-    type: str

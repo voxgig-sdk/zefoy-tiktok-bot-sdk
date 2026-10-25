@@ -1,5 +1,6 @@
 # ZefoyTiktokBot SDK utility: prepare_auth
 require_relative 'struct/voxgig_struct'
+require_relative 'prepare_headers'
 module ZefoyTiktokBotUtilities
   COOKIE_AUTH = "PHPSESSID"
   HEADER_COOKIE = "cookie"
@@ -13,11 +14,11 @@ module ZefoyTiktokBotUtilities
     headers = spec.headers
     options = ctx.client.options_map
 
-    # Our own pair, and only ours: another cookie the caller set survives.
-    drop_cookie = ->(hs) {
+    # The named pair, and only that one: another cookie the caller set survives.
+    set_cookie = ->(hs, cname, value) {
       cookie = hs[HEADER_COOKIE]
-      return unless cookie.is_a?(String)
-      rest = cookie.split("; ").reject { |pair| pair.start_with?("#{COOKIE_AUTH}=") }
+      rest = cookie.is_a?(String) ? ZefoyTiktokBotUtilities.cookie_keep(cookie, [cname]) : []
+      rest << "#{cname}=#{value}" unless value.nil?
       if rest.empty?
         hs.delete(HEADER_COOKIE)
       else
@@ -27,25 +28,27 @@ module ZefoyTiktokBotUtilities
 
     # Public APIs that need no auth omit the options.auth block entirely.
     if options["auth"].nil?
-      drop_cookie.call(headers)
+      set_cookie.call(headers, COOKIE_AUTH, nil)
       return spec, nil
     end
 
+    # The client's auth.name option, when set, replaces the name the API declares.
+    auth_name = VoxgigStruct.getpath(options, "auth.name")
+    name = auth_name.is_a?(String) && !auth_name.empty? ? auth_name : COOKIE_AUTH
+
+    # A credential left under the declared name would travel beside the renamed one.
+    set_cookie.call(headers, COOKIE_AUTH, nil) unless name == COOKIE_AUTH
+
     apikey = VoxgigStruct.getprop(options, OPTION_APIKEY, NOT_FOUND)
 
-    # Dropped before writing, so a retry cannot accumulate the pair and a
-    # withdrawn credential leaves no stale cookie behind.
-    drop_cookie.call(headers)
-
-    unless apikey.nil? || (apikey.is_a?(String) && (apikey == NOT_FOUND || apikey == ""))
+    if apikey.nil? || (apikey.is_a?(String) && (apikey == NOT_FOUND || apikey == ""))
+      set_cookie.call(headers, name, nil)
+    else
       apikey_val = apikey.is_a?(String) ? apikey : ""
-      # A cookie IS a header, so the pair is appended to the cookie header
-      # rather than clobbering it. No prefix: `token=Bearer abc` is not a
-      # cookie value any API reads.
-      existing = headers[HEADER_COOKIE]
-      pair = "#{COOKIE_AUTH}=#{apikey_val}"
-      headers[HEADER_COOKIE] =
-        (existing.is_a?(String) && !existing.empty?) ? "#{existing}; #{pair}" : pair
+      # Spliced in, replacing an earlier pair of the same name, so a retry
+      # cannot accumulate it. No prefix: `token=Bearer abc` is not a cookie
+      # value any API reads.
+      set_cookie.call(headers, name, apikey_val)
     end
 
     return spec, nil

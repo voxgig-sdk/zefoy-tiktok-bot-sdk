@@ -3,5 +3,19 @@
     "SUMMARY.md"
   ],
   "config": ".sdk/doc/qa/vale.ini",
-  "routes": {}
+  "routes": {},
+  "quoted": {
+    "SUMMARY.md": [
+      "Cloudflare clearance cookie required for bypassing Cloudflare protection",
+      "Current status of the boost request",
+      "Engagement boost request successfully processed",
+      "Estimated time to complete in seconds",
+      "Indicates if the request was successful",
+      "Response message",
+      "Session ID obtained from zefoy.com cookies. You need to manually obtain this from the browser&#39;s cookie tab when visiting zefoy.com",
+      "The Zefoy API provides automation tools for TikTok, enabling users to acquire likes, followers, shares, and views efficiently. It streamlines the process of engaging with TikTok content, appealing to users seeking growth on the platform.",
+      "The amount of engagement to acquire (if applicable)",
+      "Zefoy Production Server"
+    ]
+  }
 }

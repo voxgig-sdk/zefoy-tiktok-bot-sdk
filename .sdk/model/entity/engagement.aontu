@@ -68,6 +68,11 @@ main: kit: entity: engagement: {
       name: "create"
       points: [
         {
+          bf: [
+            "amount"
+            "type"
+            "url"
+          ]
           co: {
             id: "POST /api/boost"
             source: "openapi3"
@@ -75,6 +80,10 @@ main: kit: entity: engagement: {
           }
           m: "POST"
           o: "/api/boost"
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
           s: [
             {
               lit: "api"

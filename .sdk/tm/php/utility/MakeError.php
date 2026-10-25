@@ -64,6 +64,7 @@ class ZefoyTiktokBotMakeError
         // so hooks can read the error; features guard against double-recording
         // when PreDone already fired.
         if (isset($ctx->utility) && isset($ctx->utility->feature_hook)) {
+            $ctx->unexpected_fired = true;
             ($ctx->utility->feature_hook)($ctx, "PreUnexpected");
         }
 

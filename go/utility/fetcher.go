@@ -1,6 +1,7 @@
 package utility
 
 import (
+	"bytes"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -59,8 +60,15 @@ func defaultHTTPFetch(fullurl string, fetchdef map[string]any) (map[string]any, 
 	}
 
 	var bodyReader io.Reader
-	if body, ok := fetchdef["body"].(string); ok && body != "" {
-		bodyReader = strings.NewReader(body)
+	switch body := fetchdef["body"].(type) {
+	case string:
+		if body != "" {
+			bodyReader = strings.NewReader(body)
+		}
+	case []byte:
+		bodyReader = bytes.NewReader(body)
+	case io.Reader:
+		bodyReader = body
 	}
 
 	req, err := http.NewRequest(method, fullurl, bodyReader)
@@ -81,9 +89,13 @@ func defaultHTTPFetch(fullurl string, fetchdef map[string]any) (map[string]any, 
 	}
 	// Default User-Agent — Go's net/http defaults to "Go-http-client/1.1"
 	// which some CDNs block. Use a Mozilla-shaped UA unless the caller
-	// already set one.
+	// already set one, and record it with the headers the request sent.
 	if !hasUA {
-		req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; ZefoyTiktokBotSDK/1.0)")
+		agent := "Mozilla/5.0 (compatible; ZefoyTiktokBotSDK/1.0)"
+		req.Header.Set("User-Agent", agent)
+		if headers, ok := fetchdef["headers"].(map[string]any); ok {
+			headers["user-agent"] = agent
+		}
 	}
 
 	resp, err := clientFor(fetchdef).Do(req)
@@ -107,8 +119,9 @@ func defaultHTTPFetch(fullurl string, fetchdef map[string]any) (map[string]any, 
 	}
 
 	var jsonBody any
-	if len(bodyBytes) > 0 {
-		json.Unmarshal(bodyBytes, &jsonBody)
+	unreadable := false
+	if len(bytes.TrimSpace(bodyBytes)) > 0 {
+		unreadable = json.Unmarshal(bodyBytes, &jsonBody) != nil
 	}
 
 	statusText := resp.Status
@@ -122,6 +135,7 @@ func defaultHTTPFetch(fullurl string, fetchdef map[string]any) (map[string]any, 
 		"headers":    headers,
 		"json":       (func() any)(func() any { return jsonBody }),
 		"body":       string(bodyBytes),
+		"unreadable": unreadable,
 	}, nil
 }
 

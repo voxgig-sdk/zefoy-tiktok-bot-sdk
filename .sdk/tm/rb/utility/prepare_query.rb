@@ -1,5 +1,6 @@
 # ZefoyTiktokBot SDK utility: prepare_query
 require_relative 'struct/voxgig_struct'
+require_relative 'param'
 module ZefoyTiktokBotUtilities
   PrepareQuery = ->(ctx) {
     point = ctx.point
@@ -17,12 +18,15 @@ module ZefoyTiktokBotUtilities
           params << name if name.is_a?(String)
         end
       end
-      # A header parameter travels in the headers, which prepare_headers fills.
-      hl = VoxgigStruct.getpath(point, "args.header")
-      if hl.is_a?(Array)
+      # A header or cookie parameter travels in the headers, which prepare_headers
+      # fills, unless a query parameter shares its name: then both are sent.
+      ql = VoxgigStruct.getpath(point, "args.query")
+      declared = ql.is_a?(Array) ? ql.map { |qd| VoxgigStruct.getprop(qd, "name") } : []
+      [VoxgigStruct.getpath(point, "args.header"), VoxgigStruct.getpath(point, "args.cookie")].each do |hl|
+        next unless hl.is_a?(Array)
         hl.each do |hd|
           name = VoxgigStruct.getprop(hd, "name")
-          params << name if name.is_a?(String)
+          params << name if name.is_a?(String) && !declared.include?(name)
         end
       end
     end
@@ -46,6 +50,10 @@ module ZefoyTiktokBotUtilities
         key, val = item[0], item[1]
         out[wire.fetch(key, key)] = val if val && key.is_a?(String) && key != "$action" && !params.include?(key)
       end
+    end
+    # A create or update passes its query arguments in its data.
+    ZefoyTiktokBotUtilities.call_args(ctx, "query").each do |name, orig, val|
+      out[orig] = val if !val.nil? && !params.include?(name)
     end
     out
   }

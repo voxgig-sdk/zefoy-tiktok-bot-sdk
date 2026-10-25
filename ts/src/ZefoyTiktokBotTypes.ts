@@ -17,11 +17,7 @@ export interface Engagement {
 
 export interface EngagementCreateData {
   amount?: number
-  estimatedTime?: number
-  message?: string
-  status?: string
-  success?: boolean
-  type?: string
+  type: string
   url: string
 }
 

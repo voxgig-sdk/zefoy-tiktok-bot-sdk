@@ -12,6 +12,8 @@ type ZefoyTiktokBotError struct {
 	Ctx    *Context `json:"-"`
 	Result any
 	Spec   any
+	// The HTTP status, -1 when there was no response.
+	Status int
 }
 
 func NewZefoyTiktokBotError(code string, msg string, ctx *Context) *ZefoyTiktokBotError {
@@ -21,7 +23,12 @@ func NewZefoyTiktokBotError(code string, msg string, ctx *Context) *ZefoyTiktokB
 		Code:               code,
 		Msg:                msg,
 		Ctx:                ctx,
+		Status:             -1,
 	}
+}
+
+func (e *ZefoyTiktokBotError) NotFound() bool {
+	return 404 == e.Status
 }
 
 func (e *ZefoyTiktokBotError) Error() string {
@@ -35,6 +42,7 @@ func (e *ZefoyTiktokBotError) Record() map[string]any {
 		"sdk":     e.Sdk,
 		"code":    e.Code,
 		"message": e.Msg,
+		"status":  e.Status,
 		"result":  e.Result,
 		"spec":    e.Spec,
 	}
